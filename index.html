@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="multi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>วัดป่าอวกาศ • Temple X Monastery • 太空白马寺</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --text: #e0e7ff;
+      --accent: #a5b4fc;
+      --accent-dim: #6366f1;
+      --star: #ffffff;
+    }
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', 'Noto Sans SC', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 25%, rgba(99,102,241,0.07) 0%, transparent 30%),
+        radial-gradient(circle at 85% 75%, rgba(165,180,252,0.05) 0%, transparent 40%);
+    }
+    
+    .stars { position:fixed; inset:0; pointer-events:none; z-index:-1; }
+    .star {
+      position:absolute; background:var(--star); border-radius:50%;
+      animation: twinkle 5s infinite alternate;
+    }
+    @keyframes twinkle { 0%,100% {opacity:0.3;} 50% {opacity:0.9;} }
+    
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+    }
+    
+    h1 {
+      font-size: clamp(2rem, 15vw, 6rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, #c7d2fe, #a5b4fc, #818cf8, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.8rem;
+/*      line-height: 1.0;*/
+    }
+    
+    .subtitle, .tagline {
+      margin-bottom: 1.8rem;
+      opacity: 0.88;
+    }
+    .subtitle { font-size: clamp(1.4rem, 4vw, 1.9rem); max-width: 55ch; }
+    .tagline {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--accent);
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      letter-spacing: 0.18em;
+      opacity: 0.8;
+    }
+    
+    .lang-block {
+      margin: 1.5rem 0;
+      padding: 1.2rem 2rem;
+      background: rgba(30,41,59,0.35);
+      border-radius: 1.2rem;
+      border: 1px solid rgba(165,180,252,0.2);
+      backdrop-filter: blur(8px);
+      max-width: 90%;
+    }
+    
+    .lang-block th { font-family: 'Sarabun', sans-serif; }
+    .lang-block zh { font-family: 'Noto Sans SC', sans-serif; }
+    
+    .btn {
+      display: inline-block;
+      margin: 2rem 0.8rem;
+      padding: 1.1rem 2.6rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 9999px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.4s;
+      backdrop-filter: blur(6px);
+    }
+    .btn:hover {
+      background: rgba(165,180,252,0.14);
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 0 45px rgba(99,102,241,0.35);
+    }
+    
+    section { padding: 8rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    h2 {
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--accent);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.8rem;
+    }
+    
+    .card {
+      background: rgba(30,41,59,0.45);
+      border: 1px solid rgba(165,180,252,0.18);
+      border-radius: 1.4rem;
+      padding: 2.2rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.4s;
+    }
+    .card:hover {
+      border-color: var(--accent-dim);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px -15px rgba(99,102,241,0.28);
+    }
+    
+    .card h3 { margin-bottom: 1rem; color: var(--accent); font-size: 1.5rem; }
+    .card p { line-height: 1.6; opacity: 0.9; }
+    
+    footer {
+      text-align: center;
+      padding: 6rem 1rem 4rem;
+      opacity: 0.7;
+      font-size: 1.1rem;
+      border-top: 1px solid rgba(165,180,252,0.15);
+    }
+    
+    .lang-block footer { max-width: 800px; margin: 1rem auto; padding: 0; border: none; background: none; }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <h1>วัดป่าอวกาศ<br>Temple X Monastery<br>太空白马寺</h1>
+  
+  <div class="lang-block">
+    <p class="subtitle th">วัดทิพย์ • ไม่มีกำแพง • ไม่มีที่ตั้งทางกายภาพ<br>อยู่ระหว่างลมหายใจกับความว่าง • ระหว่างดาวกับจิต</p>
+    <p class="subtitle en">A non-physical temple • No walls • No location in space<br>Between breath and emptiness • Between stars and mind</p>
+    <p class="subtitle zh">无形之寺 • 无墙 • 无地理位置<br>在呼吸与空性之间 • 在星辰与心之间</p>
+  </div>
+  
+  <div class="lang-block">
+    <div class="tagline th">เห็นตามจริงจนเห็นเป็นธรรมดา ความทุกข์ใจจะมาจากไหน?</div>
+    <div class="tagline en">Seeing things as they are — in the vast space of mind</div>
+    <div class="tagline zh">如实见法 — 于心的太空中</div>
+  </div>
+  
+  <a href="#about" class="btn">เข้าสู่ห้วงธรรม → Enter the Void → 进入虚空 →</a>
+</header>
+
+<section id="about">
+  <h2>วัดป่าอวกาศ คืออะไร<br>What is Temple X Monastery?<br>太空白马寺是什么？</h2>
+  
+  <div class="grid">
+    <div class="card">
+      <h3>ป่า → ความสงบ<br>Forest → Stillness<br>森林 → 宁静</h3>
+      <p class="th">เหมือนนั่งใต้ต้นไม้ใหญ่ในป่าลึก แต่ป่านั้นคือความว่างอันไร้ขอบเขต</p>
+      <p class="en">Like sitting under a great tree in deep forest — yet that forest is boundless emptiness</p>
+      <p class="zh">如同坐在幽深森林的大树下 — 然此森林乃无边空性</p>
+    </div>
+    <div class="card">
+      <h3>อวกาศ → ความกว้างใหญ่<br>Space → Vastness<br>太空 → 广大</h3>
+      <p class="th">ไม่มีศาลา ไม่มีพระอุโบสถ มีเพียงความว่างที่ครอบคลุมทุกสิ่ง</p>
+      <p class="en">No ordination hall, no temple building — only emptiness that contains everything</p>
+      <p class="zh">无大殿，无僧堂 — 唯有涵盖一切的空</p>
+    </div>
+    <div class="card">
+      <h3>ปฏิบัติ → ทุกขณะ<br>Practice → Every Moment<br>修行 → 每一刻</h3>
+      <p class="th">เห็นความไม่เที่ยง จนเบื่อหน่าย คลายกำหนัด ดับไม่เหลือ สละคืน ทุกการรับรู้คือธรรมะ</p>
+      <p class="en">Seeing arising–staying–ceasing right here, right now — every perception is Dharma</p>
+      <p class="zh">见生-住-灭，就在此处此刻 — 每一觉知即是法</p>
+    </div>
+  </div>
+</section>
+
+<section style="text-align:center; padding-bottom: 12rem;">
+  <h2>ไม่มีที่ตั้ง เพราะทุกที่คือที่ตั้ง<br>No location — because every place is the location<br>无住处，因为处处皆是住处</h2>
+  
+  <div class="lang-block" style="margin: 3rem auto; max-width: 700px;">
+    <p class="th" style="font-size:1.6rem; line-height:1.7;">
+      เมื่อใจเป็นป่า เป็นอวกาศ<br>วัดก็อยู่ที่นี่แล้ว
+    </p>
+    <p class="en" style="font-size:1.6rem; line-height:1.7;">
+      When the mind becomes forest, becomes space<br>The temple is already here
+    </p>
+    <p class="zh" style="font-size:1.6rem; line-height:1.7;">
+      当心成为森林，成为太空<br>寺已在此
+    </p>
+  </div>
+  
+  <a href="https://x.com/SotapannaMonk" target="_blank" class="btn">
+    พบกันในทวิตเตอร์ → Meet on X → 在X相会 →
+  </a>
+</section>
+
+<footer>
+  <div class="lang-block footer">
+    <p class="th">วัดป่าอวกาศ • โครงการสำนักสงฆ์ทิพย์ • เกิดขึ้น ตั้งอยู่ ดับไป • © 2026–∞</p>
+    <p class="en">Temple X Monastery • Virtual Forest Monastery Project • Arising • Dwelling • Ceasing • © 2026–∞</p>
+    <p class="zh">太空白马寺 • 虚拟丛林僧团计划 • 生 • 住 • 灭 • © 2026–∞</p>
+  </div>
+</footer>
+
+<script>
+// Star field
+const starsContainer = document.getElementById('stars');
+for(let i = 0; i < 220; i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.width = star.style.height = Math.random() * 2.4 + 'px';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 6 + 's';
+  starsContainer.appendChild(star);
+}
+</script>
+
+</body>
+</html>
